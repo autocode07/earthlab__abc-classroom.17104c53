@@ -27,13 +27,9 @@ def get_access_token():
 
     Returns an access token (string).
     """
-    # first, we see if we have a saved token
-    auth_info = get_github_auth()
     if auth_info:
         try:
             access_token = auth_info["access_token"]
-            # if so, is it valid?
-            user = _get_authenticated_user(access_token)
             if user is not None:
                 print(
                     "Access token is present and valid; successfully "
@@ -47,11 +43,6 @@ def get_access_token():
     print("Generating new access token")
     # client id for the abc-classroom-bot GitHub App
     client_id = "Iv1.8df72ad9560c774c"
-
-    # TODO need to handle cases where the device call fails - wrong client_id,
-    # the user could ^C or the internet could be out, or some other
-    # unanticipated woe)
-    device_code = _get_login_code(client_id)
     access_token = _poll_for_status(client_id, device_code)
 
     # test the new access token
