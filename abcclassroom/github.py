@@ -192,21 +192,9 @@ def clone_repo(organization, repo, dest_dir):
 
 def create_repo(org, repository, token):
     """Create a repository in the provided GitHub organization."""
-    github_obj = gh3.login(token=token)
-    organization = github_obj.organization(org)
-    print(
-        "Creating new repository {} at https://github.com/{}".format(
-            repository, org
-        )
-    )
-    try:
-        organization.create_repository(repository)
-    except gh3.exceptions.UnprocessableEntity:
-        print(
-            "Error: organization {} already has a repository named {}".format(
-                org, repository
-            )
-        )
+    g = gh3.login(token=token)
+    organization = g.organization(org)
+    organization.create_repository(repository)
 
 
 def add_remote(directory, organization, remote_repo):
