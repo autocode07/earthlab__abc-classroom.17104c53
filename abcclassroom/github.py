@@ -210,8 +210,9 @@ def create_repo(org, repository, token):
 
 
 def add_remote(directory, organization, remote_repo):
-    remote_url = "git@github.com:{}/{}.git".format(organization, remote_repo)
-    _call_git("remote", "add", "origin", remote_url, directory=directory)
+    """TODO: Implement this function"""
+    url = "git@github.com:{}/{}.git".format(organization, remote_repo)
+    _call_git("remote", "add", "origin", url, directory=directory)
 
 
 def repo_changed(directory):
