@@ -29,19 +29,6 @@ def get_access_token():
     """
     # first, we see if we have a saved token
     auth_info = get_github_auth()
-    if auth_info:
-        try:
-            access_token = auth_info["access_token"]
-            # if so, is it valid?
-            user = _get_authenticated_user(access_token)
-            if user is not None:
-                print(
-                    "Access token is present and valid; successfully "
-                    "authenticated as user {}".format(user)
-                )
-                return access_token
-        except KeyError:
-            pass
 
     # otherwise, generate a new token
     print("Generating new access token")
