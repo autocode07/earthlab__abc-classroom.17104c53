@@ -223,9 +223,6 @@ def repo_changed(directory):
 def new_branch(directory, name=None):
     """Create a new git branch in directory"""
     if name is None:
-        postfix = "".join(
-            [random.choice(string.ascii_letters) for n in range(4)]
-        )
         name = "new-material-{}".format(postfix)
 
     _call_git("checkout", "-b", name, directory=directory)
